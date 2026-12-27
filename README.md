@@ -2,7 +2,7 @@
 
 One workspace for Claude Code, Codex and other command line agents, on your own computer. Free, with no account and no server.
 
-**[Download the latest version](https://github.com/charliejamesdevzx/bboy-agent-hub-downloads/releases)**
+**[Website and downloads: agents.bboy.agency](https://agents.bboy.agency)** · [All versions and files](https://github.com/charliejamesdevzx/bboy-agent-hub-downloads/releases)
 
 **This is a beta.** Agents run with your permissions, so commit your work first, and read [what the app does not protect](SECURITY.md#what-it-does-not-protect).
 
