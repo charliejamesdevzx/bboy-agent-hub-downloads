@@ -34,6 +34,20 @@ You also need [Git](https://git-scm.com/downloads).
 
 ## Install
 
+### Check the download first
+
+Download the installer and `SHA256SUMS.txt` from the [same release](https://github.com/charliejamesdevzx/bboy-agent-hub-downloads/releases/tag/v0.1.0-beta.1). The examples below use beta 1. From your downloads folder, run the command for your system, replacing the filename if you chose a different package.
+
+| System | Command |
+|---|---|
+| macOS | `shasum -a 256 BBOY-Agent-Hub_0.1.0_macOS_universal.dmg` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 BBOY-Agent-Hub_0.1.0_Windows_x64-setup.exe` |
+| Linux | `sha256sum BBOY-Agent-Hub_0.1.0_Linux_amd64.deb` |
+
+Find the exact filename in `SHA256SUMS.txt` and compare all 64 hexadecimal characters, ignoring letter case. If the entry is missing or differs, stop and check the release and architecture before downloading again. A match verifies consistency with the published file list. The installers are unsigned, so it cannot establish publisher identity.
+
+### Install the verified package
+
 **Mac.** Open the `.dmg` and drag the app to Applications. It is not signed with an Apple Developer ID, so macOS refuses to open it the first time. If you trust this file, allow it in System Settings → Privacy & Security → **Open Anyway**.
 
 **Windows.** Install [Git for Windows](https://git-scm.com/download/win), then run the installer. It is not signed, so Windows will probably warn that it does not know the publisher. **More info → Run anyway** goes on, if you trust this file. No protection needs to be switched off.
@@ -47,8 +61,6 @@ sudo apt install ./BBOY-Agent-Hub_0.1.0_Linux_amd64.deb
 ```bash
 sudo dnf install ./BBOY-Agent-Hub_0.1.0_Linux_x86_64.rpm
 ```
-
-**Check the file** if you like. `SHA256SUMS.txt` in the release holds the fingerprints. Compare with `shasum -a 256 <file>` on a Mac, `sha256sum <file>` on Linux, or `Get-FileHash <file>` in PowerShell. This shows that the download is complete. It is not a signature.
 
 **Update:** quit the app and install the new version over it. Your data is kept.
 
@@ -64,7 +76,7 @@ sudo dnf install ./BBOY-Agent-Hub_0.1.0_Linux_x86_64.rpm
 
 ## Help
 
-[User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Security](SECURITY.md)
+[Contributing](CONTRIBUTING.md) · [User guide](docs/user-guide.md) · [Troubleshooting](docs/troubleshooting.md) · [Security](SECURITY.md)
 
 Something is wrong? [Open an issue](https://github.com/charliejamesdevzx/bboy-agent-hub-downloads/issues) with your system, what you did and what you saw. Everyone can read it, so leave out anything private. Report security problems [privately](https://github.com/charliejamesdevzx/bboy-agent-hub-downloads/security/advisories/new).
 
