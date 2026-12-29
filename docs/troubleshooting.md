@@ -10,8 +10,8 @@
 | An MCP server fails after an update of Node.js or Python | Choose **Check** once. This writes its launcher again, with the new location |
 | GitHub is not signed in | Run `gh auth login` in a terminal, then **Refresh** |
 | No separate worktree offered | The project needs Git and at least one commit |
-| A worktree cannot be removed | Commit or discard its changes, put its commits on a branch, and stop sessions in it. A task in the queue can need it too |
-| "Git repository of its own" in a workflow | An agent or installer made a repository inside the worktree. Delete its `.git` folder, or ignore the folder, and continue |
+| A worktree cannot be removed | Stop sessions and check queued tasks. Save local changes, including any files you need that Git ignores. Keep commits on a branch and [check for nested repositories](#check-for-nested-repositories) before removal |
+| "Git repository of its own" in a workflow | Pause the workflow and [identify the nested repository](#check-for-nested-repositories). Keep its `.git` intact |
 | "A filter of its own" when starting a workflow | The repository uses a program such as git-crypt to change files. Workflows do not work there. Sessions and tasks do |
 | A task cannot start | The task before it failed or was removed. Try that one again, or remove this one |
 | No notifications | Allow them in System Settings, Notifications. They only appear while Agent Hub is in the background |
@@ -22,6 +22,26 @@
 | Usage looks too low | Only logs on this computer count, and agents delete old logs |
 | "The database is damaged" | [Restore a backup](user-guide.md#backups) |
 | macOS says the app cannot be checked | The app is not notarized. If you trust the file, allow it in System Settings, Privacy & Security |
+
+## Check for nested repositories
+
+A folder inside your project can have its own Git history. A commit in the outer project does not save changes inside that repository. Removing the inner `.git` directory can lose local commits and stashes. In a submodule or linked worktree, [`.git` may be a file pointing elsewhere](https://git-scm.com/docs/gitrepository-layout).
+
+From the folder named in the warning, run these checks in a project you trust. They do not remove files or change branches.
+
+```sh
+git rev-parse --show-toplevel
+git rev-parse --show-superproject-working-tree
+git worktree list
+git status --short --branch
+```
+
+- If the first command names the outer project, check that you opened the right folder. Stop if Git reports an error.
+- If the second command prints a path, the folder belongs to a submodule. Save its work separately and follow the project's submodule instructions.
+- If the folder appears as an additional checkout in `git worktree list`, manage it from the repository that owns it. Leave the link in place.
+- For an independent repository, preserve its history and local files outside the outer worktree before any cleanup. If a setup step created it, change that step to use a separate location and retry in a fresh worktree.
+
+If the nested checkout is intentional, leave the workflow paused until you know how the project handles it. Ignoring the folder does not back it up.
 
 ## Servers cannot be restricted on Ubuntu
 
