@@ -46,6 +46,18 @@ Download the installer and `SHA256SUMS.txt` from the [same release](https://gith
 
 Find the exact filename in `SHA256SUMS.txt` and compare all 64 hexadecimal characters, ignoring letter case. If the entry is missing or differs, stop and check the release and architecture before downloading again. A match verifies consistency with the published file list. The installers are unsigned, so it cannot establish publisher identity.
 
+### Optional automatic comparison
+
+If you have Python 3.8 or newer, you can skip the manual comparison. Save [verify_download.py](tools/verify_download.py) as a raw file next to the installer and `SHA256SUMS.txt`. Review the script before running it. From that folder, use the original installer name for your platform.
+
+| System | Command |
+|---|---|
+| macOS | `python3 -I verify_download.py BBOY-Agent-Hub_0.1.0_macOS_universal.dmg` |
+| Windows PowerShell | `py -3 -I verify_download.py BBOY-Agent-Hub_0.1.0_Windows_x64-setup.exe` |
+| Linux | `python3 -I verify_download.py BBOY-Agent-Hub_0.1.0_Linux_amd64.deb` |
+
+The script works offline and checks only the named file. It never runs the installer. **Match** means the file agrees with the list, which still does not authenticate the publisher. For any other result, stop and check both filenames and the release before trying again.
+
 ### Install the verified package
 
 **Mac.** Open the `.dmg` and drag the app to Applications. It is not signed with an Apple Developer ID, so macOS refuses to open it the first time. If you trust this file, allow it in System Settings → Privacy & Security → **Open Anyway**.
